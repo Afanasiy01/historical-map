@@ -11,18 +11,16 @@
 </head>
 <body>
 
-    <!-- Кнопка-стрелка для сворачивания панели -->
-    <button id="toggle-controls" class="toggle-btn" title="Показать/скрыть эпохи">
-        ▼
-    </button>
-
-    <!-- Панель с эпохами -->
-    <div id="controls">
-        <button class="era-btn active" data-era="ivan">Иван Грозный (1530–1600)</button>
-        <button class="era-btn" data-era="renaissance">Ренессанс (1600–1689)</button>
-        <button class="era-btn" data-era="enlightenment">Просвещение (1689–1789)</button>
-        <button class="era-btn" data-era="napoleonic">Наполеоновские войны (1789–1815)</button>
-        <button class="era-btn" data-era="industrial">Индустриальная эпоха (1815–1900)</button>
+    <!-- Контейнер для кнопки и панели -->
+    <div id="controls-wrapper">
+        <button id="toggle-controls" class="toggle-btn">▼</button>
+        <div id="controls">
+            <button class="era-btn active" data-era="ivan">Иван Грозный (1530–1600)</button>
+            <button class="era-btn" data-era="renaissance">Ренессанс (1600–1689)</button>
+            <button class="era-btn" data-era="enlightenment">Просвещение (1689–1789)</button>
+            <button class="era-btn" data-era="napoleonic">Наполеоновские войны (1789–1815)</button>
+            <button class="era-btn" data-era="industrial">Индустриальная эпоха (1815–1900)</button>
+        </div>
     </div>
 
     <div id="map"></div>

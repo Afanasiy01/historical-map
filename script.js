@@ -205,13 +205,21 @@ function showCountryInfo(name, properties) {
     document.getElementById('info-modal').classList.remove('hidden');
 }
 
-// 🔥 ОБРАБОТЧИК КНОПКИ-СТРЕЛКИ
-const toggleBtn = document.getElementById('toggle-controls');
-const controlsPanel = document.getElementById('controls');
 
-toggleBtn.addEventListener('click', () => {
-    const isHidden = controlsPanel.classList.toggle('hidden-panel');
-    toggleBtn.innerText = isHidden ? "▲" : "▼";
+document.addEventListener("DOMContentLoaded", () => {
+    const toggleBtn = document.getElementById('toggle-controls');
+    const controls = document.getElementById('controls');
+
+    toggleBtn.addEventListener('click', () => {
+        const isHidden = controls.classList.toggle('hidden-panel');
+        toggleBtn.innerText = isHidden ? "▲" : "▼";
+    });
+
+    // На мобильных панель изначально скрыта
+    if (window.innerWidth <= 768) {
+        controls.classList.add('hidden-panel');
+        toggleBtn.innerText = "▲";
+    }
 });
 
 // Кнопки эпох
@@ -220,11 +228,11 @@ document.querySelectorAll('.era-btn').forEach(btn => {
         document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
         e.target.classList.add('active');
         loadEra(e.target.dataset.era);
-        
-        // Скрываем панель после выбора на мобильных
+
+        // На мобильных после выбора эпохи скрываем панель
         if (window.innerWidth <= 768) {
-            controlsPanel.classList.add('hidden-panel');
-            toggleBtn.innerText = "▲";
+            document.getElementById('controls').classList.add('hidden-panel');
+            document.getElementById('toggle-controls').innerText = "▲";
         }
     });
 });
