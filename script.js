@@ -24,7 +24,6 @@ const eraDataFiles = {
     'industrial': 'data_industrial.json'
 };
 
-// Генератор уникального цвета для каждой страны
 function getColor(str) {
     let hash = 0;
     for (let i = 0; i < str.length; i++) {
@@ -134,7 +133,6 @@ function loadEra(eraName) {
         });
 }
 
-//ФУНКЦИЯ ВЫВОДА ИНФОРМАЦИИ
 function showCountryInfo(name, properties) {
     document.getElementById('country-title').innerText = name;
     const infoEl = document.getElementById('country-info');
@@ -184,48 +182,54 @@ function showCountryInfo(name, properties) {
         html += `<p><strong>Расширение границ:</strong><br>${data.expansion}</p>`;
         infoEl.innerHTML = html;
     } else {
-        // ЛОГИКА ДЛЯ ТЕРРИТОРИЙ, КОТОРЫХ НЕТ В JSON
-        let description = "";
+        let description = "На этой территории в данную эпоху не существовало единого централизованного государства.";
         const lowerName = name.toLowerCase();
-
-        if (lowerName.includes("antarctica") || lowerName.includes("антарктида")) {
-            description = "Континент Антарктида не имел коренного населения. Его берега были впервые замечены русской экспедицией Ф. Беллинсгаузена и М. Лазарева только в 1820 году. До этого времени на картах мира на месте Антарктиды часто изображали мифическую 'Неведомую Южную землю' (Terra Australis Incognita). Постоянных поселений здесь никогда не существовало.";
+        if (lowerName.includes("antarctica")) {
+            description = "Континент Антарктида не имел коренного населения. Его берега были впервые замечены только в 1820 году.";
         } else if (lowerName.includes("hunter-gatherer") || lowerName.includes("aboriginal")) {
-            description = "Территория проживания племен охотников и собирателей. Эти сообщества вели традиционный образ жизни, не имели единой государственности и письменности. Их культура была основана на гармонии с природой и сезонных миграциях.";
-        } else if (lowerName.includes("culture") || lowerName.includes("cultures")) {
-            description = "Археологическая культура или группа племен, объединенных общими чертами быта и верований. В данную эпоху они не имели единого государства, но поддерживали торговые и культурные связи с соседями.";
-        } else if (lowerName.includes("ocean") || lowerName.includes("sea")) {
-            description = "Акватория мирового океана. В данную эпоху эти воды активно исследовались мореплавателями, однако постоянных поселений или государств на воде, естественно, не существовало.";
-        } else if (lowerName.includes("unknown") || lowerName.includes("неизвестная") || lowerName.includes("unexplored")) {
-            description = "Территория, которая в данную эпоху еще не была полностью исследована европейцами. На картах она часто обозначалась как 'Неизвестная земля'. Здесь могли проживать племенные союзы, не имевшие единого государства с четкими границами.";
-        } else {
-            description = "На этой территории в данную эпоху не существовало единого централизованного государства. Исторические сведения ограничены археологическими находками или записями соседних народов.";
+            description = "Территория проживания племен охотников и собирателей.";
+        } else if (lowerName.includes("culture")) {
+            description = "Археологическая культура или группа племен, не имевших единого государства.";
+        } else if (lowerName.includes("unknown") || lowerName.includes("неизвестная")) {
+            description = "Территория, которая в данную эпоху еще не была полностью исследована.";
         }
-
         infoEl.innerHTML = `
             <div style="background: #eef2f5; padding: 15px; border-left: 5px solid #7f8c8d; border-radius: 5px; margin-bottom: 15px;">
                 <p><strong>Историческая справка:</strong></p>
                 <p style="line-height: 1.6;">${description}</p>
             </div>
-            <p style="font-size: 13px; color: #95a5a6; font-style: italic;">
-                (Оригинальное название на карте: ${name})
-            </p>
+            <p style="font-size: 13px; color: #95a5a6; font-style: italic;">(Оригинальное название на карте: ${name})</p>
         `;
     }
 
     document.getElementById('info-modal').classList.remove('hidden');
 }
 
-// Обработчики кнопок
+// 🔥 ОБРАБОТЧИК КНОПКИ-СТРЕЛКИ
+const toggleBtn = document.getElementById('toggle-controls');
+const controlsPanel = document.getElementById('controls');
+
+toggleBtn.addEventListener('click', () => {
+    const isHidden = controlsPanel.classList.toggle('hidden-panel');
+    toggleBtn.innerText = isHidden ? "▲" : "▼";
+});
+
+// Кнопки эпох
 document.querySelectorAll('.era-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
         document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
         e.target.classList.add('active');
         loadEra(e.target.dataset.era);
+        
+        // Скрываем панель после выбора на мобильных
+        if (window.innerWidth <= 768) {
+            controlsPanel.classList.add('hidden-panel');
+            toggleBtn.innerText = "▲";
+        }
     });
 });
 
-// Закрытие окна
+// Закрытие модального окна
 document.querySelector('.close-btn').addEventListener('click', () => {
     document.getElementById('info-modal').classList.add('hidden');
 });

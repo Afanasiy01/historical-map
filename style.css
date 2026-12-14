@@ -13,9 +13,32 @@ body {
     background-color: #a8d1e7;
 }
 
+.toggle-btn {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1002;
+    background-color: rgba(44, 62, 80, 0.95);
+    color: white;
+    border: 1px solid #7f8c8d;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.toggle-btn:hover { background-color: #4a6278; }
+.toggle-btn:active { transform: translateX(-50%) scale(0.95); }
+
 #controls {
     position: absolute;
-    top: 20px;
+    top: 60px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
@@ -28,6 +51,13 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     max-width: 95vw;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#controls.hidden-panel {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(-10px);
 }
 
 .era-btn {
@@ -40,7 +70,6 @@ body {
     font-size: 13px;
     transition: all 0.3s;
 }
-
 .era-btn:hover { background-color: #4a6278; }
 .era-btn.active { background-color: #e67e22; border-color: #d35400; font-weight: bold; }
 
@@ -55,9 +84,7 @@ body {
     opacity: 1;
     transition: opacity 0.3s;
 }
-
 #info-modal.hidden { opacity: 0; pointer-events: none; }
-
 .modal-content {
     background: #ecf0f1;
     color: #2c3e50;
@@ -72,18 +99,13 @@ body {
     transform: translateY(0);
     transition: transform 0.3s;
 }
-
 #info-modal.hidden .modal-content { transform: translateY(-50px); }
-
 .close-btn {
     position: absolute; top: 10px; right: 20px;
     font-size: 28px; font-weight: bold; cursor: pointer; color: #e74c3c;
 }
-
 .close-btn:hover { color: #c0392b; }
-
 h2 { margin-top: 0; border-bottom: 2px solid #bdc3c7; padding-bottom: 10px; }
-
 #country-info p { margin: 15px 0 5px; line-height: 1.5; }
 #country-info ul { margin-top: 5px; margin-bottom: 15px; padding-left: 20px; }
 #country-info li { line-height: 1.4; padding-bottom: 10px; border-bottom: 1px dashed #ccc; margin-bottom: 10px; }
@@ -102,3 +124,9 @@ h2 { margin-top: 0; border-bottom: 2px solid #bdc3c7; padding-bottom: 10px; }
     letter-spacing: 1px;
 }
 .leaflet-tooltip.country-label::before { display: none; }
+
+@media (max-width: 768px) {
+    .era-btn { font-size: 11px; padding: 6px 8px; }
+    #controls { top: 55px; padding: 8px; gap: 5px; }
+    .toggle-btn { top: 10px; width: 32px; height: 32px; font-size: 14px; }
+}
