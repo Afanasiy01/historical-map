@@ -5,15 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Историческая карта мира</title>
     
+    <!-- Подключаем стили -->
     <link rel="stylesheet" href="style.css">
+    
+    <!-- Подключаем библиотеку Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
-    <!-- Контейнер для кнопки и панели -->
+    <!-- Кнопка-стрелка и панель эпох -->
     <div id="controls-wrapper">
-        <button id="toggle-controls" class="toggle-btn">▼</button>
+        <button id="toggle-controls" class="toggle-btn" title="Показать/скрыть эпохи">▼</button>
         <div id="controls">
             <button class="era-btn active" data-era="ivan">Иван Грозный (1530–1600)</button>
             <button class="era-btn" data-era="renaissance">Ренессанс (1600–1689)</button>
@@ -23,8 +26,18 @@
         </div>
     </div>
 
+    <!-- Контейнер для карты -->
     <div id="map"></div>
 
+    <!-- Оверлей загрузки (появляется при переключении эпох) -->
+    <div id="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Загрузка карты...</div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для информации о стране -->
     <div id="info-modal" class="hidden">
         <div class="modal-content">
             <span class="close-btn">&times;</span>
@@ -33,6 +46,7 @@
         </div>
     </div>
 
+    <!-- Подключаем скрипт -->
     <script src="script.js"></script>
 </body>
 </html>
